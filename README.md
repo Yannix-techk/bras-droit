@@ -37,8 +37,8 @@ des budgets explicites.
 La règle derrière chaque choix : **l'agent prépare, l'humain valide**. Lire est libre ; agir sur la
 maison demande un accord explicite ; rien n'est exposé sur Internet.
 
-<!-- À COMPLÉTER : docs/captures/interface.png (l'interface complète : lecture du store, briefing dans les
-     notifications), avec une légende courte. -->
+<p align="center"><img src="docs/captures/interface.jpg" alt="L'application web de JARVIS" width="900"></p>
+<p align="center"><em>L'application web : JARVIS lit l'état du store dans Home Assistant ; à gauche, les notifications, à droite, la conversation.</em></p>
 
 ---
 
@@ -238,9 +238,13 @@ tous été renouvelés ou révoqués : ils ne valent plus rien.
 Actions sur Home Assistant depuis l'application web : la consigne dans le prompt ne suffisait pas, le modèle
 appelait l'outil quand même (Hermes le refusait d'office) ; c'est maintenant la configuration qui l'en empêche.
 
-<p align="center"><img src="docs/captures/validation-refusee-chat.png" alt="Avant le correctif : validation écrite refusée" width="300"></p>
-<p align="center"><em>Avant le correctif : une validation écrite dans le chat ne suffit pas, l'action reste refusée.</em></p>
-<!-- À COMPLÉTER : docs/captures/interface-apres-correctif.png à côté, comme « après » (JARVIS propose Telegram). -->
+<table><tr>
+<td width="30%"><img src="docs/captures/validation-refusee-chat.png" alt="Avant le correctif : validation écrite refusée"></td>
+<td width="70%"><img src="docs/captures/interface-apres-correctif.jpg" alt="Après le correctif : JARVIS propose Telegram"></td>
+</tr><tr>
+<td><em>Avant : une validation écrite dans le chat ne suffit pas, l'action reste refusée.</em></td>
+<td><em>Après : depuis l'application web, JARVIS n'a plus les outils d'action et renvoie vers le bouton de Telegram.</em></td>
+</tr></table>
 
 **Étape suivante (en cours) : les modules.** Chaque capacité devient un module qui déclare dans un
 manifeste ses outils, ses permissions et les secrets dont il a besoin ; un petit noyau les exécute,

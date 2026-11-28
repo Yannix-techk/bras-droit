@@ -35,8 +35,8 @@ agent, and a desktop tower with a consumer GPU runs the language model. It answe
 The rule behind every design choice: **the agent prepares, a human validates**. Reading is free,
 acting on the house needs an explicit approval, and nothing is exposed to the Internet.
 
-<!-- TO DO: docs/captures/interface.png (the full web app: shutter reading, briefing in the notifications),
-     with a short caption. -->
+<p align="center"><img src="docs/captures/interface.jpg" alt="The JARVIS web app" width="900"></p>
+<p align="center"><em>The web app: JARVIS reads the shutter's state from Home Assistant; notifications on the left, the conversation on the right (in French).</em></p>
 
 ---
 
@@ -230,9 +230,13 @@ revoked: they are now worthless.
 Home Assistant actions from the web app: the instruction in the prompt was not enough, the model called the tool
 anyway (Hermes refused it outright); the configuration now prevents it.
 
-<p align="center"><img src="docs/captures/validation-refusee-chat.png" alt="Before the fix: typed approval refused" width="300"></p>
-<p align="center"><em>Before the fix: an approval typed in the chat is not enough, the action stays refused (in French).</em></p>
-<!-- TO DO: docs/captures/interface-apres-correctif.png next to it, as the "after" (JARVIS offers Telegram). -->
+<table><tr>
+<td width="30%"><img src="docs/captures/validation-refusee-chat.png" alt="Before the fix: typed approval refused"></td>
+<td width="70%"><img src="docs/captures/interface-apres-correctif.jpg" alt="After the fix: JARVIS points to Telegram"></td>
+</tr><tr>
+<td><em>Before: an approval typed in the chat is not enough, the action stays refused.</em></td>
+<td><em>After: from the web app, JARVIS no longer has the action tools and points to the Telegram button (in French).</em></td>
+</tr></table>
 
 **Next step (in progress): modules.** Each capability becomes a module that declares in a manifest
 its tools, its permissions and the secrets it needs; a small core runs them, exposes them to the
