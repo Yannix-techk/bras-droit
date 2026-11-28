@@ -2,6 +2,23 @@
 
 *[English version](README.en.md)*
 
+> **En bref**
+> - **Ce qu'il fait** : il lit et pilote la maison (Home Assistant), surveille le homelab (Proxmox) et prend des
+>   initiatives sous budget (briefing du matin, alertes).
+> - **Où il tourne** : entièrement à la maison, `gpt-oss:20b` sur une carte graphique grand public de 16 Go ; rien
+>   n'est exposé sur Internet.
+> - **La règle** : l'agent prépare, l'humain valide ; agir sur la maison demande un bouton, les outils risqués du
+>   modèle sont coupés.
+> - **Ce qui est mesuré** : lecture du prompt, génération, vrais tours de l'agent et un test réel de code.
+> - **Ce que changerait une RTX 5080** : des réponses plus rapides et la voix en temps réel ; pas un meilleur code.
+
+**Sommaire** : [Ce que fait JARVIS](#ce-que-fait-jarvis) · [Pourquoi local](#pourquoi-cest-un-agent-local) ·
+[Architecture](#architecture) · [Provenance](#provenance--ce-qui-vient-doù) · [Choix techniques](#choix-techniques) ·
+[Trouvé et corrigé](#trouvé-et-corrigé--le-terminal-du-modèle) · [Matériel et mesures](#matériel) ·
+[RTX 5080](#ce-que-changerait-une-rtx-5080-16-go) · [Essayer rapidement](#essayer-rapidement) ·
+[Installation](#installation) · [Tests](#tests) · [Suite du projet](#suite-du-projet) ·
+[Limites connues](#limites-connues) · [Licence](#licence)
+
 **Le besoin.** Quand on fait tourner un homelab et Home Assistant, on passe beaucoup de temps à vérifier
 que tout tourne, à remarquer ce qui s'est arrêté et à piloter la maison depuis plusieurs interfaces.
 JARVIS donne un seul interlocuteur qui connaît l'état de la maison et des serveurs, prévient quand
@@ -193,9 +210,9 @@ en unité systemd (exemples dans [`config/`](config)) :
   passerelle HTTPS du tailnet, API de Hermes sur la boucle locale, aucun serveur SSH dans le
   conteneur de l'agent.
 
-Les notes de conception sont dans [`docs/`](docs) : décisions, plan du pont
-([`docs/phase5-plan.md`](docs/phase5-plan.md)), résultats par phase, comparaison des modèles, rapport
-de portage des skills.
+Les notes de conception sont dans [`docs/`](docs) : décisions en vigueur
+([`docs/decisions.md`](docs/decisions.md)), mesures, comparaison des modèles, rapport de portage des skills.
+Le journal de bord de septembre (plan du pont, résultats par phase) est dans [`docs/historique/`](docs/historique).
 
 ### Trouvé et corrigé : le terminal du modèle
 
@@ -361,6 +378,8 @@ depuis Telegram ; l'application web n'y a pas accès. Sans Telegram, ne branchez
 
 ## Installation
 
+**Versions testées** : Debian 12, Python 3.11, Hermes Agent 0.21.4, Ollama 0.40.11, `gpt-oss:20b`.
+
 Prérequis : une machine ou un conteneur Debian 12 pour l'agent, Python 3.11, un serveur Ollama avec
 `gpt-oss:20b` (et `qwen3-embedding:0.6b` pour l'index des documents) ; en option : un bot Telegram,
 Home Assistant (avec son serveur MCP), Proxmox et ntfy.
@@ -478,6 +497,22 @@ python3 -m initiatives.tests.test_morning_brief_over_budget --no-send
 
 Non couverts par des tests automatiques : les skills (vérifiés à la main, à travers Hermes), les unités
 systemd et le pare-feu (vérifiés sur la machine).
+
+---
+
+## Suite du projet
+
+Ce qui reste à faire, sans date promise :
+
+- **Noyau à modules** : chaque capacité déclare ses outils, ses permissions et ses secrets ; le noyau demande lui-même
+  les confirmations, en affichant l'appareil visé et la valeur.
+- **Validations dans l'application web** : faire passer les tours par l'API des runs de Hermes (`/v1/runs`) pour
+  afficher la demande dans le même widget Oui/Non que les initiatives.
+- **Relecture de l'état après une action** : vérifier l'appareil quelques secondes après, avant d'annoncer le résultat.
+- **Piste, pas une promesse** : un bac à sable d'exécution isolé (sans secrets ni réseau), pour que l'agent puisse
+  vérifier son code.
+- **Synthèse vocale locale.**
+- **Stores Delta Dore via l'intégration Tydom** : rétablir la transmission des commandes.
 
 ---
 

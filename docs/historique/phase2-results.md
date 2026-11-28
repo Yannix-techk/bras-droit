@@ -1,8 +1,8 @@
-# Phase 2 — résultats (2026-09-21, LLM local Ollama qwen3.5:latest sur la tour .63)
+# Phase 2 — résultats (2026-09-21, LLM local Ollama qwen3.5:latest sur la tour)
 
 ## Bascule
 - Mistral : clé/workspace incohérents (0 req/min, Large en 403 tier_not_allowed) -> abandonné pour ce soir, config gardée en commentaire dans config.yaml.
-- LM Studio absent de la tour (.63 = PC-TOUR, RX 9060 XT). Ollama 0.34.2 déjà présent (écoute 0.0.0.0:11434), joignable depuis le CT 109.
+- LM Studio absent de la tour (la tour : PC-TOUR, RX 9060 XT). Ollama 0.34.2 déjà présent (écoute 0.0.0.0:11434), joignable depuis le CT 109.
 - Hermes impose un PLANCHER de contexte de 64K (agent/model_metadata.py MINIMUM_CONTEXT_LENGTH) : qwen3:14b (40K) refusé ;
   seule exception : provider natif `lmstudio` + model.context_length explicite. qwen3.5:latest sert 262144 (arch hybride, 14,2 Go VRAM, 6,6 Go de poids).
 - Config : model.provider=custom, base_url=http://192.168.50.40:11434/v1, default=qwen3.5:latest, AUCUNE key_env (sinon la clé Mistral serait envoyée au LLM local).

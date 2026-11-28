@@ -6,7 +6,7 @@
 - Service `hermes-gateway.service` (User=agent, EnvironmentFile=/home/agent/.env, API sur 127.0.0.1:8642 uniquement, Restart=always). /health = 200.
 - SOUL.md : JARVIS + consigne « apprendre à connaître l'utilisateur ». USER.md : « L'utilisateur s'appelle Sam. » (seul contenu injecté ; reste de legacy-108 écarté).
 - Note SQLite 3.40.1 (Debian 12) : Hermes bascule seul en journal_mode=DELETE (bug WAL-reset). OK.
-- Limites : offre Mistral gratuite, plafond dur 10 $/mois -> tests lourds interdits ; banc bench/mistral_bench.py (2 appels).
+- Limites : offre Mistral gratuite, plafond dur 10 $/mois -> tests lourds interdits ; banc bench/historique/mistral_bench.py (2 appels).
 
 ## Mise à jour 2026-09-21 (soir) — BLOQUÉ par le quota Mistral
 - Clé lue correctement (MISTRAL_API_KEY, 32 car., .env propre, 600). GET /v1/models = 200 (46 modèles).

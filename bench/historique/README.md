@@ -1,0 +1,1 @@
+`mistral_bench.py` : comparaison avec l'API en ligne de Mistral en septembre 2026, avant le passage au tout-local ; il n'est plus utilisé (journal : [`docs/historique/phase2-notes.md`](../../docs/historique/phase2-notes.md)).

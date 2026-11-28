@@ -21,7 +21,7 @@ MODELE = os.environ.get("MODELE", "gpt-oss:20b")
 NUM_CTX = 131072
 RACINE = Path(__file__).resolve().parent.parent
 FICHIERS = sorted(RACINE.glob("skills/*/SKILL.md")) + [RACINE / p for p in (
-    "config/SOUL.md.example", "docs/phase5-plan.md", "initiatives/README.md", "docs/model-compare-2026-09-22.md")]
+    "config/SOUL.md.example", "docs/historique/phase5-plan.md", "initiatives/README.md", "docs/model-compare-2026-09-22.md")]
 CORPUS = "\n\n".join(f"## {p.relative_to(RACINE).as_posix()}\n\n" + p.read_text(encoding="utf-8") for p in FICHIERS)
 SYS = "Tu es JARVIS, assistant personnel. Voici tes consignes et la description de tes outils.\n\n"
 

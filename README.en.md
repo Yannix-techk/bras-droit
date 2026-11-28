@@ -2,6 +2,22 @@
 
 *[Version française (principale)](README.md)*
 
+> **In short**
+> - **What it does**: it reads and controls the house (Home Assistant), watches the homelab (Proxmox) and takes
+>   initiatives within budgets (morning briefing, alerts).
+> - **Where it runs**: entirely at home, `gpt-oss:20b` on a 16 GB consumer graphics card; nothing is exposed to the
+>   Internet.
+> - **The rule**: the agent prepares, a human validates; acting on the house needs a button, the model's risky tools
+>   are turned off.
+> - **What is measured**: prompt processing, generation, real agent turns and a real coding test.
+> - **What an RTX 5080 would change**: faster answers and real-time voice; not better code.
+
+**Contents**: [What it does](#what-it-does) · [Why local](#why-it-is-a-local-agent) · [Architecture](#architecture) ·
+[Provenance](#provenance-what-comes-from-where) · [Technical choices](#technical-choices-worth-a-look) ·
+[Found and fixed](#found-and-fixed-the-models-terminal) · [Hardware and measurements](#hardware) ·
+[RTX 5080](#what-an-rtx-5080-16-gb-would-change) · [Quick try](#quick-try) · [Installation](#installation) ·
+[Tests](#tests) · [What comes next](#what-comes-next) · [Known limits](#known-limits) · [Licence](#licence)
+
 **The need.** Running a homelab and Home Assistant means spending a lot of time checking that everything
 is up, noticing what stopped, and controlling the house from several interfaces. JARVIS gives one
 assistant that knows the state of the house and the servers, warns when something breaks, and prepares
@@ -187,9 +203,9 @@ Written for this project:
 - **Network.** Container firewall in inbound default-deny, the UI reachable only through the HTTPS gateway of
   the tailnet, the Hermes API on loopback, no SSH server in the agent container.
 
-The design notes are in [`docs/`](docs): decisions, the bridge plan
-([`docs/phase5-plan.md`](docs/phase5-plan.md)), results per phase, model comparison, skill porting
-report.
+The design notes are in [`docs/`](docs): current decisions
+([`docs/decisions.md`](docs/decisions.md)), measurements, model comparison, skill porting report. The
+September log (bridge plan, results per phase) is in [`docs/historique/`](docs/historique).
 
 ### Found and fixed: the model's terminal
 
@@ -348,6 +364,8 @@ them. Without Telegram, do not connect the actions MCP server.
 
 ## Installation
 
+**Tested versions**: Debian 12, Python 3.11, Hermes Agent 0.21.4, Ollama 0.40.11, `gpt-oss:20b`.
+
 Prerequisites: a Debian 12 machine or container for the agent, Python 3.11, an Ollama server with
 `gpt-oss:20b` (and `qwen3-embedding:0.6b` for the document index); optionally a Telegram bot, Home
 Assistant (with its MCP server), Proxmox and ntfy.
@@ -463,6 +481,21 @@ python3 -m initiatives.tests.test_morning_brief_over_budget --no-send
 
 Not covered by automated tests: the skills (checked by hand through Hermes), the systemd units and
 the firewall (checked on the machine).
+
+---
+
+## What comes next
+
+What is left to do, with no promised date:
+
+- **Module core**: each capability declares its tools, permissions and secrets; the core asks for confirmations
+  itself, showing the target device and the value.
+- **Approvals in the web app**: run the turns through Hermes's runs API (`/v1/runs`) to show the request in the same
+  Yes/No widget as the initiatives.
+- **Reading the state again after an action**: check the device a few seconds later, before reporting the result.
+- **A lead, not a promise**: an isolated execution sandbox (no secrets, no network), so the agent can check its code.
+- **Local speech synthesis.**
+- **Delta Dore shutters through the Tydom integration**: get the commands through again.
 
 ---
 
