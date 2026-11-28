@@ -1,0 +1,13 @@
+category: hardware
+status: to-review
+review_reason: "aucun outil d'exécution dans Hermes (status/print/cancel/slice) et PRINTER_IP / PRINTER_SERIAL / PRINTER_ACCESS_CODE non configurés (valeurs d'exemple dans l'ancien CT 108)"
+when_to_use:
+  - "L'utilisateur parle de son imprimante 3D BambuLab : état, progression, lancer ou annuler une impression"
+  - "Il fournit un STL/G-code et veut le préparer (slicing avec OrcaSlicer)"
+when_not_to_use:
+  - "Modélisation 3D / CAO (voir le skill fusion360)"
+hermes_notes: |
+  - **L'outil `printer_3d` n'existe pas dans cet environnement.** N'annonce jamais avoir lancé, annulé ou lu l'état d'une impression. Explique que l'exécution n'est pas encore branchée.
+  - Tu peux quand même conseiller : workflow STL → slice → confirmation → impression, réglages de slicing, diagnostic d'après ce que l'utilisateur colle.
+  - Les identifiants (`PRINTER_ACCESS_CODE` surtout) vont dans `~/.env` uniquement : ne les demande pas en conversation et ne les mémorise jamais.
+verification: "Aucune action d'impression n'est affirmée sans un résultat d'outil réel."

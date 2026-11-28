@@ -1,0 +1,8 @@
+[Unit]
+Description=Commit quotidien de ~/.hermes (cerveau de Hermes) dans son dépôt git local
+
+[Service]
+Type=oneshot
+User=agent
+Group=agent
+ExecStart=/home/agent/bin/hermes-git-commit.sh

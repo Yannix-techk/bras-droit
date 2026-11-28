@@ -1,0 +1,22 @@
+#!/bin/bash
+# Refuse un commit si un fichier ajouté ressemble à un secret (installé dans ~/.hermes/.git/hooks/).
+# Exceptions (docs fournies avec Hermes, exemples « sk-… ») : .git/info/secret-allowlist, un chemin par ligne.
+pat='-----BEGIN [A-Z ]*PRIVATE KEY-----|\bsk-[A-Za-z0-9_-]{20,}|\bre_[A-Za-z0-9_]{20,}|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{20,}|\b[0-9]{8,10}:[A-Za-z0-9_-]{35}\b|\btk_[a-z0-9]{29}\b|\btskey-[A-Za-z0-9-]{10,}|\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'
+allow="$(git rev-parse --git-dir)/info/secret-allowlist"
+[ -f "$allow" ] || allow=/dev/null
+bad=""
+while IFS= read -r f; do
+    [ -f "$f" ] || continue
+    grep -qxF -- "$f" "$allow" && continue
+    grep -qIE -- "$pat" "$f" && bad="$bad $f"
+done < <(git diff --cached --name-only --diff-filter=AM)
+if [ -n "$bad" ]; then
+    echo "commit refusé : motif de secret dans :$bad" >&2
+    exit 1
+fi
+names=$(git diff --cached --name-only | grep -E '(^|/)\.env|\.db$|\.pem$|\.key$')
+if [ -n "$names" ]; then
+    echo "commit refusé : fichier interdit : $names" >&2
+    exit 1
+fi
+exit 0

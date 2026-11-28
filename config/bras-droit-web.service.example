@@ -1,0 +1,30 @@
+[Unit]
+Description=bras-droit-web - UI JARVIS (fork jarvis-OS, AGPL) devant la Sessions API Hermes
+After=network-online.target hermes-gateway.service nftables.service
+Wants=network-online.target
+# Pas de pare-feu, pas d'UI exposée : si nftables échoue au démarrage, ce service ne part pas.
+Requires=nftables.service
+
+[Service]
+Type=simple
+User=agent
+Group=agent
+WorkingDirectory=/home/agent/bras-droit-web
+# Secrets (API_SERVER_KEY, WEB_AUTH_TOKEN) : chmod 600, jamais dans git.
+EnvironmentFile=/home/agent/.env
+Environment=HOME=/home/agent
+Environment=PYTHONPATH=src
+Environment=PYTHONUNBUFFERED=1
+# Écoute IPv4 sur toutes les interfaces : le pare-feu du CT (config/nftables-ct109.conf)
+# n'accepte le port 8080 que depuis le CT 105 (tailscale serve, HTTPS).
+# Ne pas démarrer ce service sans ce pare-feu actif.
+Environment=BDW_HOST=0.0.0.0
+Environment=BDW_PORT=8080
+ExecStart=/usr/bin/python3 -m jarvis.app
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

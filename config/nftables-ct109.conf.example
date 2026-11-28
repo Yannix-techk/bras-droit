@@ -1,0 +1,52 @@
+#!/usr/sbin/nft -f
+# Pare-feu du CT 109 — règle active : « HTTPS uniquement », appliquée le 2026-09-23.
+#
+# Différence avec nftables-ct109-lan.conf (ancienne règle) : le port 8080 n'est plus ouvert à
+# tout le LAN, mais au seul CT 105 (192.168.50.25), qui publie l'UI en HTTPS via `tailscale serve` :
+#     https://passerelle.exemple.ts.net  ->  http://192.168.50.20:8080
+# Tout accès à JARVIS passe alors par Tailscale et HTTPS, y compris depuis le LAN.
+#
+# Le CT 105 est aussi routeur de sous-réseau : un appareil du tailnet qui joint
+# http://192.168.50.20:8080 arrive avec la même IP (192.168.50.25). Le pare-feu ne peut pas le
+# distinguer de `serve` ; c'est le bridge qui le renvoie (308) vers l'adresse HTTPS, faute des
+# en-têtes de `serve`.
+#
+# Conséquences :
+#   - http://192.168.50.20:8080 ne répond plus aux autres machines du LAN (hors tailnet) ;
+#   - si le CT 105 ou Tailscale tombe, l'UI est injoignable (le reste de JARVIS continue :
+#     Hermes, Telegram, initiatives). Retour arrière depuis l'hôte Proxmox :
+#         pct exec 109 -- nft -f /etc/nftables.conf.lan          (jusqu'au prochain redémarrage)
+#         pct exec 109 -- bash -c 'cp /etc/nftables.conf.lan /etc/nftables.conf && nft -f /etc/nftables.conf'
+#                                                                (définitif)
+#     /etc/nftables.conf.lan = règle LAN, copiée juste avant l'application de celle-ci.
+#
+# Reste inchangé : loopback, connexions établies, ICMP/ICMPv6, aucun entrant IPv6, sortant libre.
+
+table inet bdw_filter
+delete table inet bdw_filter
+
+table inet bdw_filter {
+    chain input {
+        type filter hook input priority filter; policy drop;
+
+        iif "lo" accept
+        ct state established,related accept
+        ct state invalid drop
+
+        meta l4proto icmp accept
+        meta l4proto ipv6-icmp accept
+
+        # UI JARVIS : uniquement depuis le proxy HTTPS (tailscale serve sur le CT 105).
+        ip saddr 192.168.50.25 tcp dport 8080 ct state new accept
+
+        counter comment "entrant refusé"
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority filter; policy accept;
+    }
+}

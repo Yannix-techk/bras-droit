@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+__pycache__/
+.venv/
+node_modules/
+# base SQLite créée par le service initiatives
+initiatives/state.db

@@ -1,0 +1,13 @@
+category: research
+requires_toolsets: [web]
+when_to_use:
+  - "L'utilisateur demande une recherche, une analyse ou une synthèse d'informations en ligne"
+  - "Il veut des sources citées, ou la fraîcheur/la date d'une information"
+when_not_to_use:
+  - "Question factuelle simple que tu connais déjà et qui ne dépend pas de la date"
+hermes_notes: |
+  - Recherche : `web_search`, une requête courte par appel (3 à 5 requêtes au total) ; lire une page : `web_extract`. Les outils `browser_*` seulement si la page exige du JavaScript.
+  - Cite uniquement des URLs réellement présentes dans les résultats. N'invente jamais une source : si aucune source n'est disponible, dis-le.
+pitfalls:
+  - "Test du 2026-09-21 : le modèle local a répondu sans citer la source alors qu'elle était demandée. Vérifie que la section Sources est présente avant de répondre."
+verification: "La réponse se termine par une section « Sources » contenant de vraies URLs issues des résultats, et indique la date des informations."

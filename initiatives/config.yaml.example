@@ -1,0 +1,106 @@
+# Déclaration des initiatives. Rechargée au SIGHUP ou au reboot du service.
+initiatives:
+  - name: ct_stopped_alert
+    handler: initiatives.ct_alert:run
+    objective: >
+      Alerter dès qu'un CT Proxmox marqué onboot=1 passe à l'état stopped.
+      Aucune action au-delà de l'envoi Telegram. Aucun LLM impliqué.
+    trigger:
+      type: interval
+      minutes: 5
+    autonomy: 0
+    max_cost:
+      tokens: 0
+      duration_s: 30
+      api_calls: 0
+    state: enabled
+
+  - name: morning_brief
+    handler: initiatives.morning_brief:run
+    objective: >
+      Chaque matin ouvré à 10h00 : état du homelab + fait utile.
+      Envoi Telegram. Si le modèle est hors ligne, envoyer un fallback court.
+      Aucun conseil générique quand tout va bien (voir prompt).
+    trigger:
+      type: cron
+      day_of_week: mon-fri
+      hour: 10
+      minute: 0
+    autonomy: 1
+    # Ces valeurs documentent le budget declare ; le handler applique les memes
+    # dans morning_brief.BUDGET_TOKENS / BUDGET_DURATION_S / BUDGET_API_CALLS.
+    # duration_s = 120 : inclut le cold start Ollama (~20s) apres une nuit sans requete.
+    max_cost:
+      tokens: 25000
+      duration_s: 120
+      api_calls: 3
+    state: enabled
+
+  - name: notifications_purge
+    handler: initiatives.notify:purge
+    objective: >
+      Maintenance nocturne de la file : expire les validations échues, supprime les
+      notifications lues depuis plus de 30 jours et toute entrée de plus de 60 jours.
+      Déterministe, aucun LLM, aucun message.
+    trigger:
+      type: cron
+      hour: 3
+      minute: 15
+    autonomy: 0
+    max_cost:
+      tokens: 0
+      duration_s: 10
+      api_calls: 0
+    state: enabled
+
+  - name: backup_freshness
+    handler: initiatives.backup_freshness:run
+    objective: >
+      Alerter si la dernière sauvegarde vzdump réussie d'un CT onboot=1 a plus de 36 h
+      (historique des tâches Proxmox, lecture seule). Une alerte par incident, message de
+      retour à la normale. Déterministe, aucun LLM.
+    trigger:
+      type: cron
+      minute: 17
+    autonomy: 0
+    max_cost:
+      tokens: 0
+      duration_s: 30
+      api_calls: 0
+    state: enabled
+
+  # Job unique : matinée du 24/09/2026, tour dédiée à JARVIS de 8 h à 12 h.
+  - name: tower_morning
+    handler: initiatives.tower_morning:run
+    objective: >
+      Docs HAXOME (scan de secrets sans valeurs, copie expurgée, fiche de faits ≤ 40 lignes
+      sourcée, brouillon du skill haxome-docs avec index), index sémantique (qwen3-embedding:0.6b,
+      CPU), brouillon de profil depuis « A lire » (une source par ligne), passage du banc
+      haxome-bench-v1 avec et sans recherche sémantique. Écritures dans C:\jarvis-sandbox
+      seulement, aucune mémoire. Si Ollama ou la tour ne répondent pas : essai toutes les 5 min
+      jusqu'à 09:00. Heure limite 11:50 ; arrêt propre si Ollama tombe.
+    trigger:
+      type: date
+      run_date: "2026-09-24 08:05:00"
+    autonomy: 1
+    # Budgets appliqués dans tower_morning.BUDGETS / MAP_TURN / BENCH_TURN (par tâche et par tour).
+    max_cost:
+      tokens: 9000000
+      duration_s: 13500
+      api_calls: 800
+    state: disabled  # job unique du 2026-09-24, passé
+
+  - name: tower_morning_report
+    handler: initiatives.tower_morning:report
+    objective: >
+      12:00 : rapport de la matinée tour sur Telegram et dans l'UI (fait, scores, échecs), même
+      si le job a planté. Remet le banc en place s'il est resté masqué. Aucun LLM.
+    trigger:
+      type: date
+      run_date: "2026-09-24 12:00:00"
+    autonomy: 0
+    max_cost:
+      tokens: 0
+      duration_s: 120
+      api_calls: 0
+    state: disabled  # job unique du 2026-09-24, passé

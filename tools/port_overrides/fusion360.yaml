@@ -1,0 +1,9 @@
+category: hardware
+status: to-review
+review_reason: "outil d'exécution absent (aucun outil distant) ; dépend d'un add-in FusionMCP (port 27182) sur la tour, qui passera sous Linux Mint où Fusion 360 ne sera peut-être plus disponible"
+when_to_use:
+  - "L'utilisateur veut modéliser ou modifier une pièce dans Autodesk Fusion 360 (scripts Python de l'API Fusion, export STL)"
+hermes_notes: |
+  - **Skill masqué sur ce CT Linux** (`platforms: [macos, windows]` d'origine conservé). Pour l'activer plus tard : retirer `platforms` et brancher un outil (client MCP vers le port 27182 de la tour).
+  - **L'outil `fusion_360` n'existe pas dans cet environnement.** Ne prétends jamais avoir exécuté un script ou pris un screenshot ; tu peux écrire le script Fusion API pour que l'utilisateur l'exécute lui-même.
+  - Prompt d'origine conservé tel quel ci-dessus : les règles critiques (centimètres, `def run(context)`, pas d'`app.documents.add()`, `participantBodies` pour les Cut) restent valables même sans exécution automatique.

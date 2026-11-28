@@ -1,0 +1,13 @@
+#!/bin/bash
+# Commit quotidien de ~/.hermes (config, SOUL, mémoire, skills) : chaque modification que Hermes
+# fait sur lui-même devient visible (git log -p) et réversible (git revert / git checkout).
+set -euo pipefail
+cd /home/agent/.hermes
+git add -A
+if git diff --cached --quiet; then
+    echo "aucun changement"
+    exit 0
+fi
+git commit -q -m "auto $(date '+%Y-%m-%d %H:%M') : $(git diff --cached --name-only | wc -l) fichier(s)" \
+           -m "$(git diff --cached --stat | tail -15)"
+git log --oneline -1

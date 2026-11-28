@@ -1,0 +1,25 @@
+[Unit]
+Description=Hermes Agent gateway (bras-droit) - API server on 127.0.0.1:8642
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agent
+Group=agent
+WorkingDirectory=/home/agent
+# Secrets only (MISTRAL_API_KEY, API_SERVER_KEY): chmod 600, never in git.
+EnvironmentFile=/home/agent/.env
+Environment=HOME=/home/agent
+Environment=PATH=/home/agent/.local/bin:/home/agent/.hermes/bin:/usr/local/bin:/usr/bin:/bin
+Environment=API_SERVER_ENABLED=true
+Environment=API_SERVER_HOST=127.0.0.1
+Environment=API_SERVER_PORT=8642
+ExecStart=/home/agent/.local/bin/hermes gateway run
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

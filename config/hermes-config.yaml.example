@@ -1,0 +1,33 @@
+# Fragment de ~/.hermes/config.yaml (Hermes Agent 0.21.4) : à fusionner dans la configuration de Hermes,
+# pas à copier tel quel. Valeurs utilisées sur le CT de l'agent depuis le 2026-11-28.
+
+agent:
+  # Outils coupés. Pourquoi : README, section « Trouvé et corrigé : le terminal du modèle ».
+  # Les sous-agents délégués héritent de cette liste.
+  disabled_toolsets:
+    - cronjob         # les tâches récurrentes appartiennent au service initiatives
+    - homeassistant   # Home Assistant passe par son serveur MCP, derrière le proxy local
+    - terminal        # contournement des validations, accès aux secrets
+    - code_execution  # idem
+    - browser         # idem
+    - browser-use     # idem
+    - computer_use    # idem
+    - file            # lecture des secrets, écriture de fichiers de configuration
+    - tts             # Edge TTS, l'outil par défaut, est un service en ligne
+    - vision          # fournisseur non vérifié
+
+platform_toolsets:
+  # (garder les lignes existantes des autres plateformes)
+  # api_server (application web, initiatives) : serveur MCP ha (lecture) seulement, sans ha_actions. Une action sur
+  # Home Assistant ne peut pas y être validée (Hermes la refuse d'office, faute de bouton), et une consigne dans le
+  # prompt n'empêchait pas le modèle d'appeler l'outil. Citer un serveur MCP ici en fait la liste blanche des serveurs
+  # MCP de la plateforme ; Telegram garde ha_actions, validé par bouton.
+  api_server:
+    - hermes-api-server
+    - ha
+
+skills:
+  # Dossiers de skills externes : propriétaire root, lecture seule pour agent (README, Installation, étape 6).
+  external_dirs:
+    - /home/agent/skills-bras-droit
+    # - /home/agent/skills-jarvis   # facultatif : skills portés de jarvis-skills

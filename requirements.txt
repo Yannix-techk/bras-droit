@@ -1,0 +1,5 @@
+# Dépendances externes de bras-droit (tout le reste est la bibliothèque standard).
+# Sur Debian 12, préférer les paquets du système : apt install python3-apscheduler python3-yaml
+apscheduler>=3.9,<4   # la branche 4 change d'API
+pyyaml>=6
+tzdata; sys_platform == "win32"   # base des fuseaux horaires, fournie par le système sous Linux

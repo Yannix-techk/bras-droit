@@ -1,0 +1,18 @@
+category: media
+adapted: [analytics]
+requires_toolsets: [terminal]
+caveat: "clé API à fournir (YOUTUBE_API_KEY, YOUTUBE_CHANNEL_ID absents) ; texte personnel de l'auteur d'origine (sa chaîne) retiré"
+when_to_use:
+  - "L'utilisateur demande des statistiques, une analyse de performances ou des idées pour sa chaîne YouTube"
+  - "Il veut comparer ses dernières vidéos ou choisir des sujets"
+when_not_to_use:
+  - "YOUTUBE_API_KEY / YOUTUBE_CHANNEL_ID ne sont pas configurés : dis-le et demande de les ajouter à ~/.env (jamais en conversation)"
+hermes_notes: |
+  Pas d'outil `analytics` dans Hermes : interroge l'API YouTube Data v3 avec `terminal` et `curl -s`, via les variables d'environnement `$YOUTUBE_API_KEY` et `$YOUTUBE_CHANNEL_ID`.
+  N'affiche jamais la clé, ni une URL complète contenant `key=`, dans ta réponse.
+  1. Stats de la chaîne : `channels?part=snippet,statistics,contentDetails&id=$YOUTUBE_CHANNEL_ID&key=$YOUTUBE_API_KEY` (abonnés, vues, nombre de vidéos ; `contentDetails.relatedPlaylists.uploads` donne la playlist des uploads).
+  2. 5 dernières vidéos : `playlistItems?part=contentDetails&playlistId=<uploads>&maxResults=5&key=...`, puis `videos?part=snippet,statistics&id=<id1,id2,...>&key=...` (vues, likes, commentaires, date, titre).
+  3. Base URL : `https://www.googleapis.com/youtube/v3/`. Quota : 10 000 unités/jour ; channels, videos et playlistItems coûtent 1, `search` coûte 100 (à éviter).
+  4. La rétention et le temps de visionnage ne sont PAS disponibles avec une simple clé API (YouTube Analytics API + OAuth requis) : dis-le au lieu de les inventer.
+  Le contexte de la chaîne (thématique, cadence) vient de l'utilisateur ou des données : ne suppose rien.
+verification: "Chaque chiffre cité provient d'une réponse d'API réelle de cette conversation."

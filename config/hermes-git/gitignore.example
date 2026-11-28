@@ -1,0 +1,21 @@
+# ~/.hermes/.gitignore — liste blanche : seul le « cerveau » est versionné.
+# Jamais : .env, bases SQLite (sessions, état), journaux, caches, verrous, installation.
+/*
+!/.gitignore
+!/config.yaml
+!/SOUL.md
+!/ASSISTANT.md
+!/memories/
+!/skills/
+!/hooks/
+!/plugins/
+
+# bruit ou état machine à l'intérieur des dossiers versionnés
+*.lock
+*.db
+*.db-*
+.env
+/skills/.hub/
+/skills/.locks/
+/skills/.usage.json*
+/skills/.curator_state
