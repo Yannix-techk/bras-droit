@@ -56,7 +56,6 @@ acting on the house needs an explicit approval, and nothing is exposed to the In
 
 <p align="center"><img src="docs/captures/validation-telegram.png" alt="Approval request on Telegram, with its buttons" width="420"></p>
 <p align="center"><em>An action on the house waits for approval: Hermes asks for it on Telegram, with buttons.</em></p>
-<!-- TO DO if it exists: docs/captures/action-reussie-telegram.png next to it (an action actually run after approval). -->
 
 ---
 

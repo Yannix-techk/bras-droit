@@ -58,7 +58,6 @@ maison demande un accord explicite ; rien n'est exposé sur Internet.
 
 <p align="center"><img src="docs/captures/validation-telegram.png" alt="Demande de validation sur Telegram, avec ses boutons" width="420"></p>
 <p align="center"><em>Une action sur la maison attend un accord : Hermes le demande sur Telegram, avec des boutons.</em></p>
-<!-- À COMPLÉTER si elle existe : docs/captures/action-reussie-telegram.png à côté (une action réellement exécutée après validation). -->
 
 ---
 
