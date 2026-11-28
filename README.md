@@ -235,6 +235,10 @@ mémoire, les skills, Home Assistant par MCP (actions validées sur Telegram) et
 alertes, collecté en Python. Les quatre secrets écrits en clair dans l'historique d'une ancienne session ont
 tous été renouvelés ou révoqués : ils ne valent plus rien.
 
+Au début, la coupure ne valait que pour les nouvelles sessions : Hermes 0.21.4 rétablissait les outils figés d'une
+session reprise. C'est corrigé ici par une remise à zéro des sessions, et dans les versions récentes de Hermes
+(depuis la 0.21.6).
+
 Actions sur Home Assistant depuis l'application web : la consigne dans le prompt ne suffisait pas, le modèle
 appelait l'outil quand même (Hermes le refusait d'office) ; c'est maintenant la configuration qui l'en empêche.
 
@@ -517,6 +521,7 @@ Ce qui reste à faire, sans date promise :
   vérifier son code.
 - **Synthèse vocale locale.**
 - **Stores Delta Dore via l'intégration Tydom** : rétablir la transmission des commandes.
+- **Mettre à jour Hermes Agent** (0.21.4 → version actuelle), qui corrige le gel des outils.
 
 ---
 

@@ -227,6 +227,9 @@ Assistant through MCP (actions approved on Telegram) and all the initiatives. Th
 collected in Python. The four secrets written in clear in the history of an old session have all been renewed or
 revoked: they are now worthless.
 
+At first, turning the tools off only applied to new sessions: Hermes 0.21.4 restored the frozen tools of a resumed
+session. This is fixed here by resetting the sessions, and in recent Hermes versions (since 0.21.6).
+
 Home Assistant actions from the web app: the instruction in the prompt was not enough, the model called the tool
 anyway (Hermes refused it outright); the configuration now prevents it.
 
@@ -500,6 +503,7 @@ What is left to do, with no promised date:
 - **A lead, not a promise**: an isolated execution sandbox (no secrets, no network), so the agent can check its code.
 - **Local speech synthesis.**
 - **Delta Dore shutters through the Tydom integration**: get the commands through again.
+- **Update Hermes Agent** (0.21.4 → current version), which fixes the tool freeze.
 
 ---
 
